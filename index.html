@@ -1,0 +1,1549 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Técnica: Dibujo en Ingeniería</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #FF6600;
+            --bg: #1a1a1a;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            color: #333;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,51,102,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,51,102,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .presentation-container {
+            width: 100vw; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 99%; height: 99%;
+            background: var(--glass);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 60px;
+            box-sizing: border-box;
+            border-top: 8px solid var(--accent);
+            position: absolute;
+            overflow: hidden;
+        }
+
+        .slide.active { 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* --- ANIMACIONES --- */
+        .slide.active h1 { animation: slideDown 0.8s ease-out; }
+        .slide.active .animate-list li { animation: slideInRight 0.6s ease-out both; }
+        .slide.active .svg-icon { animation: zoomIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Estilos de Contenido */
+        .title-slide { text-align: center; justify-content: center; }
+        .title-slide h1 { color: var(--primary); font-size: 4rem; margin: 0; }
+        
+        .content-slide h2 { 
+            color: var(--primary); 
+            font-size: 2.8rem; 
+            border-bottom: 4px solid var(--accent);
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .grid-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { 
+            font-size: 1.6rem; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+        }
+        li i { color: var(--accent); font-size: 1.8rem; }
+
+        .svg-container { text-align: center; }
+        .svg-icon { font-size: 8rem; color: var(--primary); opacity: 0.8; }
+
+        /* CONTROLES UNIFICADOS */
+        .nav-controls {
+            position: absolute; 
+            bottom: 30px; 
+            right: 60px;
+            display: flex; 
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .counter-unified {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-right: 10px;
+        }
+
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 25px; cursor: pointer; border-radius: 50px;
+            font-weight: bold; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover { background: var(--accent); transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="presentation-container">
+    
+    <section class="slide title-slide active">
+        <div class="svg-container">
+            <i class="fas fa-drafting-compass svg-icon"></i>
+        </div>
+        <h1>El Bosquejo Técnico</h1>
+        <h2 style="color: var(--accent); font-weight: 300;">Fundamentos de Ingeniería</h2>
+        <p>Facultad de Ingeniería Mecánica Eléctrica</p>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Objetivos</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-brain"></i> Comprensión del diseño manual.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-pen-nib"></i> Desarrollo de trazo fluido.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-check-circle"></i> Dominio de normas técnicas.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-comments"></i> Comunicación eficaz en equipo.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-bullseye svg-icon" style="color: var(--accent); font-size: 12rem;"></i>
+            </div>
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Contenido Programático Expandido</h2>
+        <div class="grid-content" style="grid-template-columns: 1.2fr 0.8fr; gap: 20px;">
+            <ul class="animate-list" style="column-count: 2; column-gap: 30px; font-size: 1.15rem; width: 1000px;">
+                <li style="animation-delay: 0.1s;"><i class="fas fa-pen-fancy"></i> <strong>01.</strong> Fundamentos del dibujo a mano alzada.</li>
+                <li style="animation-delay: 0.15s;"><i class="fas fa-tools"></i> <strong>02.</strong> Materiales y ergonomía del dibujante.</li>
+                <li style="animation-delay: 0.2s;"><i class="fas fa-lines-leaning"></i> <strong>03.</strong> Alfabeto de líneas y normalización.</li>
+                <li style="animation-delay: 0.25s;"><i class="fas fa-vector-square"></i> <strong>04.</strong> Geometría plana: Arcos, círculos y elipses.</li>
+                <li style="animation-delay: 0.3s;"><i class="fas fa-cube"></i> <strong>05.</strong> El Cubo Isométrico como guía espacial.</li>
+                <li style="animation-delay: 0.35s;"><i class="fas fa-draw-polygon"></i> <strong>06.</strong> Métodos de encajonado y proporciones.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-layer-group"></i> <strong>07.</strong> Tipos de trazados: Isométrico vs Perspectiva.</li>
+                <li style="animation-delay: 0.45s;"><i class="fas fa-lightbulb"></i> <strong>08.</strong> Ideación y bocetaje creativo (Sketching).</li>
+                <li style="animation-delay: 0.5s;"><i class="fas fa-rocket"></i> <strong>09.</strong> Innovación y diseño de nuevos productos.</li>
+                <li style="animation-delay: 0.55s;"><i class="fas fa-microchip"></i> <strong>10.</strong> Detalle técnico, texturas y sombreado.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-file-signature"></i> <strong>11.</strong> Documentación técnica y notas de campo.</li>
+                <li style="animation-delay: 0.65s;"><i class="fas fa-check-double"></i> <strong>12.</strong> Casos prácticos y proyectos de diseño.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.9rem; color: #444; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <strong>Metodología:</strong> El curso integra la precisión técnica con metodologías de <em>Design Thinking</em> para potenciar la capacidad inventiva del ingeniero.
+        </div>
+    </section>
+
+    <section class="slide title-slide" style="border-top-color: var(--primary);">
+        <div class="svg-container">
+            <i class="fas fa-pencil-alt svg-icon" style="color: var(--accent);"></i>
+        </div>
+        <span style="text-transform: uppercase; letter-spacing: 5px; color: #777;">Módulo 01</span>
+        <h1 style="font-size: 3rem;">Introducción al Dibujo a Mano Alzada</h1>
+        <p style="font-style: italic; margin-top: 20px; font-size: 1.4rem;">"La precisión nace del pulso del ingeniero."</p>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>¿Qué es el Dibujo a Mano Alzada?</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-hand-pointer"></i> <strong>Ejecución Directa:</strong> Sin escalas ni instrumentos.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-eye"></i> <strong>Percepción:</strong> Basado en la proporción visual.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-project-diagram"></i> <strong>Conceptualización:</strong> Traduce ideas a formas.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-sync-alt"></i> <strong>Iteración:</strong> Permite corregir rápidamente.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-signature svg-icon" style="font-size: 10rem; transform: rotate(-10deg);"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Valor en la Ingeniería</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-lightbulb svg-icon" style="color: var(--accent); animation: pulse 2s infinite;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-bolt"></i> <strong>Velocidad:</strong> Ideal para campo.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-microchip"></i> <strong>Pre-CAD:</strong> Define la lógica previa.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-tools"></i> <strong>Comunicación:</strong> Claridad inmediata.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-brain"></i> <strong>Memoria:</strong> Retiene detalles técnicos.</li>
+            </ul>
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Instrumentos: El Lápiz Técnico</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-pencil-alt"></i> <strong>Serie H (Hard):</strong> Minas duras para trazos finos y guías (4H, 2H).</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-pen"></i> <strong>Serie HB:</strong> Grado medio, ideal para escritura y bosquejo general.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-paint-brush"></i> <strong>Serie B (Black):</strong> Minas blandas para contornos y sombras (2B, 4B).</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-eraser"></i> <strong>Borrador:</strong> Debe ser de "migajón" o vinilo blanco para no manchar.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-pen-fancy svg-icon" style="font-size: 10rem; color: var(--accent);"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Soporte y "Higiene" del Dibujo</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-scroll svg-icon"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-file-alt"></i> <strong>Papel:</strong> Bond blanco de 75g a 90g es el estándar para práctica.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-soap"></i> <strong>Limpieza:</strong> Lavar manos antes de iniciar para evitar grasa y manchas.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-broom"></i> <strong>Residuos:</strong> Nunca soplar el borrador; usar una brocha para eliminar restos.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-align-center"></i> <strong>Posición:</strong> El papel debe estar alineado al borde de la mesa.</li>
+            </ul>
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Postura y Sujeción del Lápiz</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-hand-paper"></i> <strong>Sujeción Dinámica:</strong> Sostenga el lápiz a unos 3-4 cm de la punta para permitir mayor visibilidad y amplitud de movimiento.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-arrows-alt"></i> <strong>Movimiento de Pivote:</strong> Para líneas largas, el movimiento debe nacer del hombro y el codo, manteniendo la muñeca firme para evitar curvas.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-chair"></i> <strong>Ángulo del Cuerpo:</strong> Mantenga la espalda recta y ambos pies en el suelo; la libertad de movimiento del brazo derecho (o izquierdo) es vital.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-pencil-ruler"></i> <strong>Inclinación:</strong> El lápiz debe tener un ángulo de aprox. 60° respecto al papel para un flujo de grafito constante.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-user-check svg-icon" style="font-size: 9rem;"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.9rem; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+            Nota: Un error común es "apretar" demasiado el lápiz, lo que fatiga la mano y limita la precisión del trazo.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Técnica del Trazado de Líneas</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-vector-square svg-icon" style="color: var(--accent); font-size: 11rem;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-dot-circle"></i> <strong>Puntos Guía:</strong> Marque el inicio y el fin con puntos tenues. Visualice el destino antes de deslizar el lápiz.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-tachometer-alt"></i> <strong>Velocidad Moderada:</strong> Un trazo muy lento resulta tembloroso; un trazo muy rápido pierde el control del punto final.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-layer-group"></i> <strong>Trazo Único:</strong> Evite el "peluche" (líneas cortas encimadas). Es preferible una línea tenue continua que una cadena de trazos.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-eye"></i> <strong>Foco Visual:</strong> No mire la punta del lápiz mientras traza; mantenga la vista en el punto de destino de la línea.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.9rem; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+            Técnica: Para líneas horizontales, mueva el brazo de izquierda a derecha. Para verticales, de arriba hacia abajo.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Alfabeto de Líneas (Normalización)</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-minus"></i> <strong>Línea de Contorno (Visible):</strong> Continua y gruesa. Se utiliza para representar las aristas visibles del objeto. Es la línea principal del dibujo.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-ellipsis-h"></i> <strong>Línea Oculta:</strong> Segmentada (trazos cortos). Representa aristas que existen pero quedan detrás de otra cara desde la vista actual.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-minus-square"></i> <strong>Línea de Eje (Simetría):</strong> Trazo largo y punto. Indica centros de agujeros, ejes de cilindros y ejes de simetría de piezas.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-layer-group svg-icon" style="font-size: 9rem; color: var(--primary);"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fdf2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Importancia Técnica:</strong> El contraste entre grosores de línea es lo que permite "leer" un plano correctamente. Sin jerarquía de líneas, el dibujo es incomprensible.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Líneas de Dimensión y Referencia</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-ruler-horizontal svg-icon" style="color: var(--accent); font-size: 10rem;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-arrows-alt-h"></i> <strong>Línea de Dimensión:</strong> Termina en flechas y lleva el valor numérico (cota). Es delgada y no debe tocar el objeto directamente.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-slash"></i> <strong>Línea de Extensión:</strong> Delimitadores perpendiculares que indican de dónde a dónde se está midiendo una característica.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-indent"></i> <strong>Línea de Sección:</strong> Indica por dónde pasa un corte imaginario. Se dibuja con trazos muy gruesos en los extremos con flechas de dirección.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0f7ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Regla de Oro:</strong> Las líneas de cota nunca deben cruzarse entre sí para mantener la legibilidad absoluta del plano técnico.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Fundamentos de Proporción</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-balance-scale"></i> <strong>Relación de Aspecto:</strong> Es la proporción entre el ancho, el alto y la profundidad. Antes de dibujar, el ingeniero debe comparar: "¿Cuántas veces cabe el ancho en la altura?"</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-th-large"></i> <strong>Método de Encajonado:</strong> Consiste en dibujar un "contenedor" geométrico simple (cubo o rectángulo) con líneas muy tenues que limite el espacio total que ocupará la pieza.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-percentage"></i> <strong>Subdivisión Visual:</strong> Dividir el objeto en mitades, tercios o cuartos para ubicar centros de ejes, agujeros o ranuras de manera precisa.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-compress-arrows-alt"></i> <strong>Jerarquía de Masas:</strong> Primero se trazan las formas generales dominantes y finalmente los detalles pequeños o redondeos.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-vector-square svg-icon" style="font-size: 9rem; color: var(--primary);"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Consejo Técnico:</strong> El error más común es comenzar por un detalle pequeño. Si la "caja" inicial está mal proporcionada, todo el dibujo estará incorrecto sin importar el detalle.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Estimación Visual y Escala</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-expand-arrows-alt svg-icon" style="color: var(--accent); font-size: 10rem;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-pencil-alt"></i> <strong>El Lápiz como Regla:</strong> Sostenga el lápiz con el brazo extendido y use su pulgar como deslizador para "medir" distancias relativas en un objeto real.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-drafting-compass"></i> <strong>Escala de Ojo:</strong> Capacidad de reducir un objeto grande (ej: un motor) a un tamaño de papel manteniendo las relaciones matemáticas entre sus partes.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-border-style"></i> <strong>Ángulos de Referencia:</strong> Use el borde del papel como referencia horizontal/vertical para estimar la inclinación de líneas diagonales o rampas.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-check-circle"></i> <strong>Validación:</strong> Al terminar el bosquejo, aléjese del papel. Los errores de proporción son más evidentes a un metro de distancia.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 15px; border-left: 5px solid #22c55e;">
+            <strong>Métrica del Ingeniero:</strong> En el bosquejo, una precisión del 90% en la proporción es considerada excelente. El objetivo es que la pieza sea "reconocible" y "funcional".
+        </div>
+    </section>
+<section class="slide content-slide">
+        <h2>El Cubo Isométrico: Guía Espacial</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-cube"></i> <strong>Ejes Fundamentales:</strong> La base es la "Y" invertida con ángulos de 120° entre ejes, o 30° respecto a la línea de tierra horizontal.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-border-all"></i> <strong>La Caja Envolvente:</strong> Antes de dibujar el objeto, se traza un prisma que represente sus dimensiones máximas (Largo, Ancho, Alto).</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-draw-polygon"></i> <strong>Paralelismo Absoluto:</strong> En el dibujo isométrico, todas las líneas que son paralelas en el objeto real deben seguir siendo paralelas a uno de los tres ejes principales.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-vector-square"></i> <strong>Esculpir el Volumen:</strong> Una vez definida la caja, se procede a "quitar" material mediante líneas guía hasta revelar la forma final del componente técnico.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-dice-d6 svg-icon" style="font-size: 11rem; color: var(--primary);"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f1f5f9; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Técnica de Verificación:</strong> Si una línea no es vertical ni sigue el ángulo de 30°, se denomina "línea no isométrica" y debe dibujarse uniendo puntos previamente ubicados en los ejes.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Sketching para la Innovación</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-lightbulb svg-icon" style="color: var(--accent); animation: pulse 2s infinite;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-brain"></i> <strong>Brainstorming Gráfico:</strong> El bosquejo no solo documenta, sino que genera ideas. Dibujar permite visualizar fallas de diseño antes de que existan físicamente.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-stopwatch"></i> <strong>Técnica de Generación Rápida:</strong> Intente generar 10 variaciones funcionales de una pieza en 10 minutos. El objetivo es cantidad y flujo, no perfección estética.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-random"></i> <strong>Pensamiento Divergente:</strong> Use el bosquejo para explorar soluciones radicales o "imposibles" que luego puedan simplificarse para su fabricación.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-vial"></i> <strong>Prototipado en Papel:</strong> Es la forma más barata y rápida de innovar. Un cambio en el trazo es infinitamente más veloz que un cambio en un modelo 3D complejo.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Filosofía de Diseño:</strong> En la fase de innovación, el lápiz es una extensión del cerebro. Un dibujo rápido permite "fallar rápido y fallar barato", acelerando el ciclo de mejora del producto.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Isometría vs. Perspectiva</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-project-diagram"></i> <strong>Proyección Axonométrica (Isometría):</strong> Las líneas paralelas en el objeto permanecen paralelas en el papel. No hay puntos de fuga. Es la preferida en ingeniería porque permite tomar medidas directamente del dibujo.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-eye"></i> <strong>Perspectiva Cónica:</strong> Imita la visión humana donde las líneas convergen en puntos de fuga. Aunque es más realista visualmente, las dimensiones se deforman con la distancia, lo que dificulta la fabricación técnica.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-ruler-combined"></i> <strong>Mantenimiento de Proporción:</strong> En la isometría, los tres ejes (X, Y, Z) se reducen en la misma proporción, manteniendo una escala visual constante en todo el sólido.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-industry"></i> <strong>Uso Industrial:</strong> Usamos isometría para manuales de ensamblaje y despieces, ya que la claridad del componente es superior a la estética de la perspectiva.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-shapes svg-icon" style="font-size: 10rem; color: var(--primary);"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f8fafc; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Diferencia Clave:</strong> La isometría prioriza la <strong>información métrica</strong>; la perspectiva prioriza la <strong>sensación de profundidad</strong>. Para diseñar piezas mecánicas, la isometría es nuestra regla de oro.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Círculos e Isocírculos (Elipses)</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-circle-notch svg-icon" style="color: var(--accent); font-size: 11rem; transform: rotate(30deg);"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-vector-square"></i> <strong>El Rombo Envolvente:</strong> Un círculo en isometría siempre se inscribe dentro de un rombo cuyos lados tienen la misma longitud que el diámetro del círculo real.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-compass"></i> <strong>Método de los 4 Centros:</strong> Es la técnica para bosquejar la elipse uniendo 4 arcos de circunferencia. Requiere identificar los puntos medios de los lados del rombo y los vértices opuestos.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-expand-arrows-alt"></i> <strong>Ejes Mayor y Menor:</strong> La elipse resultante tiene un eje largo (diagonal mayor del rombo) y un eje corto (diagonal menor). Estos definen la orientación del agujero o cilindro.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-sync"></i> <strong>Orientación según Cara:</strong> La elipse cambia de inclinación dependiendo de si se dibuja en la cara superior, lateral izquierda o lateral derecha del cubo guía.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fef2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Error Común:</strong> Intentar dibujar un círculo perfecto dentro de una vista isométrica. Recuerde: en 3D técnico, los círculos "se acuestan" y se convierten en elipses.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Ideación: Del Pensamiento al Trazo</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-brain"></i> <strong>Exteriorización de Ideas:</strong> El cerebro humano procesa imágenes 60,000 veces más rápido que el texto. El bosquejo permite "descargar" conceptos complejos de la mente al papel de forma inmediata.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-pen-nib"></i> <strong>Flujo de Conciencia Visual:</strong> No se detenga a juzgar el trazo. En la fase de ideación, el objetivo es capturar la esencia de la solución mecánica, permitiendo que una idea lleve a la siguiente (iteración).</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-project-diagram"></i> <strong>Mapas Mentales Gráficos:</strong> Use flechas, globos de texto y despieces rápidos para conectar funciones mecánicas con formas físicas. Es el puente entre el "qué debe hacer" y el "cómo se verá".</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-vial"></i> <strong>Validación Conceptual:</strong> Un dibujo rápido puede revelar inconsistencias físicas o espaciales que las palabras ocultan, ahorrando horas de modelado CAD innecesario.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-lightbulb svg-icon" style="font-size: 10rem; color: var(--accent);"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Regla de Oro en Ideación:</strong> En esta etapa, el borrador es su enemigo. Si se equivoca, tache y siga adelante. El flujo creativo es más valioso que la limpieza del papel.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Innovación en Productos Existentes</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-rocket svg-icon" style="color: var(--primary); font-size: 11rem;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-search"></i> <strong>Análisis Forma-Función:</strong> Bosqueje el producto actual e identifique áreas de ineficiencia. ¿Puede una forma más simple realizar la misma tarea mecánica?</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-users-cog"></i> <strong>Rediseño Ergonómico:</strong> Use el dibujo a mano alzada para "sentir" cómo interactúa el usuario con la máquina. Modifique mangos, botones y puntos de acceso mediante trazos rápidos.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-cogs"></i> <strong>Optimización Mecánica:</strong> Visualice la reducción de componentes. ¿Pueden dos piezas fusionarse en una sola mediante un diseño más inteligente? El bosquejo permite ver estas uniones.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-magic"></i> <strong>Estética Funcional:</strong> Innovar no es solo decorar. Es encontrar la belleza en la eficiencia. Use el dibujo para equilibrar la robustez técnica con una apariencia moderna y limpia.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 15px; border-left: 5px solid #22c55e;">
+            <strong>Metodología de Innovación:</strong> Tome un objeto cotidiano (ej: una llave inglesa) y bosqueje 3 mejoras locas. La innovación nace de cuestionar lo que ya existe a través del lápiz.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Sombreado y Volumen Técnico</h2>
+        <div class="grid-content">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-sun"></i> <strong>Fuente de Luz Única:</strong> Defina un foco de luz imaginario (comúnmente a 45° superior izquierda). La consistencia en la dirección de la luz es lo que da veracidad al sólido.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-align-justify"></i> <strong>Técnica de Hachurado (Hatching):</strong> Uso de líneas paralelas delgadas para indicar sombra. A menor distancia entre líneas, mayor profundidad y oscuridad de la superficie.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-th"></i> <strong>Cross-Hatching:</strong> Cruce de líneas en diferentes ángulos para representar zonas de sombra máxima o superficies con texturas de alta fricción o rugosidad.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-circle"></i> <strong>Sombreado Cilíndrico:</strong> En superficies curvas, las líneas de sombra deben seguir la generatriz del cilindro, espaciándose gradualmente hacia la zona de luz.</li>
+            </ul>
+            <div class="svg-container">
+                <i class="fas fa-cube svg-icon" style="font-size: 11rem; color: var(--primary); filter: drop-shadow(15px 15px 0px var(--accent));"></i>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f1f5f9; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Propósito Técnico:</strong> El sombreado ayuda a diferenciar caras planas de caras curvas. En un bosquejo de ingeniería, un buen volumen elimina la ambigüedad en la interpretación del diseño.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Representación de Materiales (Texturas)</h2>
+        <div class="grid-content">
+            <div class="svg-container">
+                <i class="fas fa-microchip svg-icon" style="color: var(--accent); font-size: 10rem;"></i>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-gem"></i> <strong>Metales Pulidos (Acero/Aluminio):</strong> Se representan con contrastes altos: blancos intensos (brillo especular) seguidos de bandas oscuras profundas para simular reflejos.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-blender-phone"></i> <strong>Plásticos y Polímeros:</strong> Requieren un sombreado suave y difuso. El brillo debe ser tenue y con bordes suaves, indicando una superficie que absorbe parte de la luz.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-tint"></i> <strong>Cristal y Transparencias:</strong> Se indican mediante líneas diagonales delgadas que atraviesan la cara y permitiendo ver las "líneas ocultas" internas de forma tenue.</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-braille"></i> <strong>Rugosidad y Moleteado:</strong> El uso de punteado (stippling) o patrones de diamante indica superficies de agarre o acabados de fundición en bruto.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 15px; border-left: 5px solid #22c55e;">
+            <strong>Comunicación Visual:</strong> Indicar el material en el bosquejo permite que el equipo de manufactura comprenda la intención del diseño antes incluso de leer la lista de materiales (BOM).
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Esquema de Despiece y Ensamblaje</h2>
+        <div class="grid-content" style="grid-template-columns: 0.8fr 1.2fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-project-diagram"></i> <strong>Línea de Trayectoria:</strong> Indica el orden de montaje.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-list-ol"></i> <strong>Globos de ID:</strong> Conectan piezas con la lista de materiales.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-expand-arrows-alt"></i> <strong>Alineación:</strong> Las piezas se "separan" pero mantienen su eje común.</li>
+            </ul>
+            <div class="svg-container" style="background: #f8fafc; border-radius: 15px; padding: 20px; border: 1px solid #cbd5e1;">
+                <svg viewBox="0 0 500 200" style="width: 100%; height: auto;">
+                    <line x1="50" y1="100" x2="450" y2="100" stroke="var(--accent)" stroke-width="2" stroke-dasharray="8 4" />
+                    <rect x="50" y="85" width="100" height="30" rx="3" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <circle cx="60" cy="200" r="15" fill="none" stroke="var(--accent)" stroke-width="2" />
+                    <rect x="230" y="70" width="10" height="60" rx="2" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <polygon points="380,70 420,85 420,115 380,130 340,115 340,85" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <circle cx="100" cy="150" r="12" fill="var(--primary)" /> <text x="96" y="155" fill="white" font-size="12">1</text>
+                    <circle cx="235" cy="150" r="12" fill="var(--primary)" /> <text x="231" y="155" fill="white" font-size="12">2</text>
+                    <circle cx="380" cy="160" r="12" fill="var(--primary)" /> <text x="376" y="165" fill="white" font-size="12">3</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.9rem; color: #444; background: #f0f9ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Uso en Ingeniería:</strong> Imprescindible para manuales de mantenimiento y catálogos de partes. Permite visualizar componentes internos ocultos.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Caligrafía y Rotulación Normalizada</h2>
+        <div class="grid-content">
+            <div class="svg-container" style="background: #fdfdfd; border: 1px solid #eee; padding: 10px;">
+                <svg viewBox="0 0 300 150">
+                    <defs>
+                        <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                          <path d="M 15 0 L 0 0 0 15" fill="none" stroke="#e5e7eb" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                    <path d="M 50 30 L 120 30 M 50 30 L 50 120 L 120 120 M 50 75 L 100 75" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" fill="none" />
+                    <line x1="140" y1="30" x2="140" y2="120" stroke="var(--accent)" stroke-width="1" />
+                    <text x="150" y="80" fill="var(--accent)" font-size="14" font-family="monospace">h = 5mm</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-font"></i> <strong>Uniformidad:</strong> Altura (h) constante en todas las anotaciones.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-italic"></i> <strong>Inclinación:</strong> Vertical (90°) o inclinada (75°), nunca ambas.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-pen-nib"></i> <strong>Letra de Molde:</strong> Prohibida la caligrafía personal; debe ser legible para cualquier operario.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fef2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Dato Crítico:</strong> El 30% de los errores en taller provienen de una mala lectura de números o notas en el plano por caligrafía deficiente.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Cortes y Secciones Técnicas</h2>
+        <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr;">
+            <div class="svg-container" style="background: #f8fafc; border-radius: 12px; padding: 20px; border: 1px solid #cbd5e1;">
+                <svg viewBox="0 0 500 220" style="width: 100%; height: auto;">
+                    <path d="M 50 180 L 250 50 L 450 180 Z" fill="rgba(249, 115, 22, 0.1)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5" />
+                    <rect x="160" y="80" width="180" height="100" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <line x1="160" y1="110" x2="190" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="160" y1="140" x2="220" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="160" y1="170" x2="250" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="180" y1="180" x2="280" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="210" y1="180" x2="310" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="240" y1="180" x2="340" y2="80" stroke="var(--primary)" stroke-width="1" />
+                    <text x="50" y="40" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">PLANO DE CORTE A-A</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-scissors"></i> <strong>Detalle Interno:</strong> Revela geometrías ocultas sin saturar con líneas punteadas.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-slash"></i> <strong>Hachurado:</strong> Líneas a 45° que indican material sólido seccionado.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-microscope"></i> <strong>Norma:</strong> No se acotan líneas ocultas; se hace un corte para exponerlas.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.9rem; color: #444; background: #f0fdf4; padding: 12px; border-left: 5px solid #22c55e;">
+            <strong>Regla de Ingeniería:</strong> El rayado debe interrumpirse si pasa por encima de un número de cota para mantener la legibilidad.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Sombreado y Lógica de Luz</h2>
+        <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-lightbulb"></i> <strong>Foco a 45°:</strong> Posición estándar (superior izquierda) para sombras coherentes.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-adjust"></i> <strong>Zonas Tonales:</strong> Brillo, sombra propia, sombra proyectada y luz reflejada.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-fill-drip"></i> <strong>Degradado:</strong> Crucial para diferenciar cilindros de prismas planos.</li>
+            </ul>
+            <div class="svg-container" style="background: #1e293b; border-radius: 12px; padding: 20px;">
+                <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                    <defs>
+                        <radialGradient id="sphereGrad" cx="30%" cy="30%" r="70%">
+                            <stop offset="0%" style="stop-color:#ffffff; stop-opacity:1" />
+                            <stop offset="60%" style="stop-color:#64748b; stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0f172a; stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="250" cy="180" rx="80" ry="20" fill="rgba(0,0,0,0.4)" />
+                    <circle cx="200" cy="110" r="70" fill="url(#sphereGrad)" />
+                    <line x1="40" y1="40" x2="100" y2="80" stroke="var(--accent)" stroke-width="3" />
+                    <path d="M 100 80 L 95 70 M 100 80 L 90 85" fill="none" stroke="var(--accent)" stroke-width="3" />
+                    <text x="30" y="30" fill="var(--accent)" font-family="sans-serif" font-size="12">LUZ INCIDENTE</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Efecto Visual:</strong> El sombreado correcto permite que el cerebro interprete la profundidad antes de analizar las medidas.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Elementos de Sujeción: Roscas</h2>
+        <div class="grid-content" style="grid-template-columns: 1fr 1fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-bolt"></i> <strong>Representación Simplificada:</strong> No se dibuja el hélice real; se usan dos líneas paralelas para indicar el diámetro mayor y menor.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-align-left"></i> <strong>Rosca Externa (Perno):</strong> La línea gruesa es el exterior; la línea fina interna representa el fondo del filete.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-circle-notch"></i> <strong>Vista de Extremo:</strong> Se dibuja un círculo completo y un arco de 3/4 de círculo fino para indicar la profundidad de la rosca.</li>
+            </ul>
+            <div class="svg-container" style="background: #f8fafc; border-radius: 12px; padding: 20px; border: 1px solid #cbd5e1;">
+                <svg viewBox="0 0 400 180" style="width: 100%; height: auto;">
+                    <rect x="50" y="60" width="200" height="60" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <line x1="50" y1="75" x2="200" y2="75" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="50" y1="105" x2="200" y2="105" stroke="var(--primary)" stroke-width="1" />
+                    <polygon points="250,50 300,50 325,90 300,130 250,130 225,90" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <text x="80" y="150" fill="var(--accent)" font-family="monospace" font-size="16" font-weight="bold">M12 x 1.75</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.9rem; color: #444; background: #f0f9ff; padding: 12px; border-left: 5px solid var(--primary);">
+            <strong>Dato de Taller:</strong> La norma ISO 6410 define esta representación para ahorrar tiempo de dibujo manteniendo la claridad para el tornero.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Vistas Auxiliares Primarias</h2>
+        <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr;">
+            <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; padding: 10px;">
+                <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                    <path d="M 50 150 L 150 150 L 250 50 L 50 50 Z" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <line x1="150" y1="150" x2="250" y2="250" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <line x1="250" y1="50" x2="350" y2="150" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <rect x="260" y="160" width="100" height="60" transform="rotate(45 310 190)" fill="rgba(249, 115, 22, 0.1)" stroke="var(--accent)" stroke-width="2" />
+                    <text x="210" y="210" fill="var(--accent)" font-size="12" font-family="sans-serif">VERDADERA MAGNITUD</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-drafting-compass"></i> <strong>Problema:</strong> Las caras inclinadas se ven deformadas (acortadas) en las vistas ortogonales normales.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-external-link-alt"></i> <strong>Solución:</strong> Se proyecta una vista perpendicular al plano inclinado para mostrar su forma y tamaño real.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-ruler-combined"></i> <strong>Uso:</strong> Esencial para ubicar agujeros o ranuras que se encuentran en superficies anguladas.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fef2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Concepto Clave:</strong> La vista auxiliar es la única donde se puede medir directamente una cara que no es paralela a los planos principales.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Control de Calidad del Dibujo</h2>
+        <div class="grid-content" style="grid-template-columns: 1fr 1fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-check-double"></i> <strong>Integridad:</strong> ¿Están todas las vistas necesarias para fabricar la pieza sin dudas?</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-stream"></i> <strong>Jerarquía:</strong> ¿Se diferencian claramente los grosores de línea de contorno vs. líneas de guía?</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-text-height"></i> <strong>Anotaciones:</strong> ¿La caligrafía es uniforme y las cotas están fuera del cuerpo del objeto?</li>
+                <li style="animation-delay: 0.8s;"><i class="fas fa-broom"></i> <strong>Limpieza:</strong> ¿Se han eliminado manchas de grafito o líneas de construcción excesivas?</li>
+            </ul>
+            <div class="svg-container" style="background: #f0fdf4; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid #22c55e;">
+                <i class="fas fa-certificate" style="font-size: 8rem; color: #16a34a; margin-bottom: 10px;"></i>
+                <span style="font-family: 'Poppins'; font-weight: bold; color: #16a34a;">DISEÑO APROBADO</span>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f8fafc; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Criterio Profesional:</strong> Un dibujo técnico es un contrato legal entre diseño y manufactura. La claridad no es opcional, es una responsabilidad técnica.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Caso Práctico: Soporte de Eje</h2>
+        <div class="grid-content" style="grid-template-columns: 1.2fr 0.8fr;">
+            <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 15px;">
+                <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                    <path d="M 50 180 L 350 180 L 320 140 L 80 140 Z" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <rect x="150" y="60" width="100" height="80" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <circle cx="200" cy="90" r="25" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <line x1="160" y1="90" x2="240" y2="90" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 2 2 2" />
+                    <line x1="200" y1="50" x2="200" y2="130" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 2 2 2" />
+                    <text x="210" y="45" fill="var(--accent)" font-size="12" font-family="monospace">Ø 50mm</text>
+                </svg>
+            </div>
+            <div class="text-panel">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">Desafío de Diseño:</h4>
+                <p style="font-size: 1rem; line-height: 1.6; color: var(--text-dark);">
+                    Diseñar un soporte que sostenga un eje de 50mm de diámetro. El componente debe:
+                </p>
+                <ul style="margin-top: 10px; list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 8px;"><i class="fas fa-chevron-right" style="color: var(--accent);"></i> Incluir base reforzada.</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-chevron-right" style="color: var(--accent);"></i> Considerar radios de acuerdo.</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-chevron-right" style="color: var(--accent);"></i> Definir espesores de pared.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Ejercicio:</strong> Realice un bosquejo isométrico de esta pieza aplicando el método de encajonado aprendido en el Tema 06.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Despiece y Lista de Materiales (BOM)</h2>
+        <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr;">
+            <div class="text-panel">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-list-ol"></i> <strong>Identificación:</strong> Cada pieza del soporte debe tener un número único (Marca).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-database"></i> <strong>Atributos:</strong> La tabla debe incluir: Nombre, Cantidad, Material y Observaciones.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-link"></i> <strong>Relación:</strong> El bosquejo de conjunto debe "llamar" a los bosquejos de detalle mediante estos números.</li>
+                </ul>
+            </div>
+            <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 15px;">
+                <svg viewBox="0 0 400 180" style="width: 100%; height: auto;">
+                    <rect x="10" y="10" width="380" height="160" fill="white" stroke="var(--primary)" stroke-width="2" />
+                    <line x1="10" y1="40" x2="390" y2="40" stroke="var(--primary)" stroke-width="2" />
+                    <line x1="60" y1="10" x2="60" y2="170" stroke="var(--primary)" stroke-width="1" />
+                    <line x1="240" y1="10" x2="240" y2="170" stroke="var(--primary)" stroke-width="1" />
+                    <text x="15" y="30" font-family="monospace" font-size="12" font-weight="bold">ITEM</text>
+                    <text x="70" y="30" font-family="monospace" font-size="12" font-weight="bold">DESCRIPCIÓN</text>
+                    <text x="250" y="30" font-family="monospace" font-size="12" font-weight="bold">MATERIAL</text>
+                    <text x="25" y="65" font-family="monospace" font-size="12">01</text>
+                    <text x="70" y="65" font-family="monospace" font-size="12">Base Inferior</text>
+                    <text x="250" y="65" font-family="monospace" font-size="12">ASTM A36</text>
+                    <text x="25" y="95" font-family="monospace" font-size="12">02</text>
+                    <text x="70" y="95" font-family="monospace" font-size="12">Cuerpo Soporte</text>
+                    <text x="250" y="95" font-family="monospace" font-size="12">AISI 1020</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f1f5f9; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Norma de Organización:</strong> La lista de materiales se ubica preferentemente en la esquina inferior derecha, sobre el cajetín (rótulo).
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Diseño de Bridas Circulares</h2>
+        <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr;">
+            <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; padding: 15px;">
+                <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                    <circle cx="200" cy="110" r="80" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <circle cx="200" cy="110" r="40" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <circle cx="200" cy="110" r="60" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 4" />
+                    <circle cx="200" cy="50" r="8" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <circle cx="200" cy="170" r="8" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <circle cx="260" cy="110" r="8" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <circle cx="140" cy="110" r="8" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <text x="210" y="45" fill="var(--accent)" font-size="11" font-family="monospace">PCD Ø120</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-bullseye"></i> <strong>PCD (Pitch Circle Diameter):</strong> Es el diámetro imaginario donde se sitúan los centros de los agujeros.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-sync-alt"></i> <strong>Simetría Radial:</strong> Los agujeros deben estar equiespaciados angularmente (ej: 4 agujeros a 90°).</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-border-none"></i> <strong>Marcado de Ejes:</strong> Cada agujero debe tener sus propias líneas de centro cruzadas.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Técnica de Bosquejo:</strong> Dibuje primero los ejes principales (vertical y horizontal), luego el círculo PCD y finalmente ubique los centros de los pernos.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>Tolerancias Dimensionales y Ajustes</h2>
+        <div class="grid-content" style="grid-template-columns: 1fr 1fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-arrows-alt-v"></i> <strong>Variación Permitida:</strong> Ninguna pieza es exacta. La tolerancia es el margen de error aceptable (ej: ±0.05mm).</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-cog"></i> <strong>Tipos de Ajuste:</strong> Determinan la relación entre eje y agujero: Ajuste con juego (móvil) o ajuste con interferencia (fijo).</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-microchip"></i> <strong>Anotación:</strong> Se indica junto a la cota nominal o mediante códigos de letras y números (ej: H7/g6).</li>
+            </ul>
+            <div class="svg-container" style="background: #fdf2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 20px;">
+                <svg viewBox="0 0 400 180" style="width: 100%; height: auto;">
+                    <line x1="50" y1="90" x2="350" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5" />
+                    <rect x="150" y="60" width="100" height="60" fill="rgba(249, 115, 22, 0.2)" stroke="var(--accent)" stroke-width="2" />
+                    <text x="165" y="50" fill="var(--accent)" font-family="monospace" font-size="12">ZONA DE TOLERANCIA</text>
+                    <line x1="150" y1="130" x2="250" y2="130" stroke="var(--primary)" stroke-width="1" />
+                    <text x="170" y="150" fill="var(--primary)" font-family="monospace" font-size="14">50.05 mm</text>
+                    <text x="170" y="170" fill="var(--primary)" font-family="monospace" font-size="14">49.95 mm</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.9rem; color: #444; background: #fff1f2; padding: 12px; border-left: 5px solid #ef4444;">
+            <strong>Importancia Económica:</strong> Una tolerancia demasiado estricta encarece la producción innecesariamente. El ingeniero debe buscar el equilibrio entre precisión y costo.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>Diseño de Eje Escalonado</h2>
+        <div class="grid-content" style="grid-template-columns: 1.2fr 0.8fr;">
+            <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 15px;">
+                <svg viewBox="0 0 450 200" style="width: 100%; height: auto;">
+                    <rect x="50" y="80" width="80" height="40" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <rect x="130" y="60" width="120" height="80" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <rect x="250" y="80" width="100" height="40" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    <line x1="130" y1="60" x2="120" y2="70" stroke="var(--accent)" stroke-width="2" />
+                    <circle cx="250" cy="140" r="10" fill="none" stroke="var(--accent)" stroke-width="2" clip-path="inset(0 0 10 10)" />
+                    <line x1="30" y1="100" x2="370" y2="100" stroke="var(--primary)" stroke-width="1" stroke-dasharray="15 3 3 3" />
+                    <text x="140" y="50" fill="var(--primary)" font-size="12" font-family="monospace">ZONA DE RODAMIENTO</text>
+                </svg>
+            </div>
+            <div class="text-panel">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Elementos Críticos:</h4>
+                <ul style="list-style: none; padding-left: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 8px;"><i class="fas fa-caret-right" style="color: var(--accent);"></i> <strong>Chaflanes:</strong> Facilitan el montaje y eliminan filos cortantes.</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-caret-right" style="color: var(--accent);"></i> <strong>Radios de Entalle:</strong> Reducen la concentración de esfuerzos en los cambios de sección.</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-caret-right" style="color: var(--accent);"></i> <strong>Hombros:</strong> Sirven de tope para rodamientos o engranajes.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 15px; border-left: 5px solid #22c55e;">
+            <strong>Tarea de Bosquejo:</strong> Represente este eje en vista lateral, aplicando hachurado si decide realizar un corte para mostrar un chavetero interno.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide31">
+        <h2 class="slide-title">Acabado Superficial (Rugosidad)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-microscope"></i> <strong>Rugosidad ($R_a$):</strong> Desviaciones micrométricas de la superficie. Se mide en micras ($\mu m$).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-exclamation-triangle"></i> <strong>Símbolo Básico:</strong> Una "V" que indica que se requiere un acabado específico. Si tiene una barra superior, exige remoción de material.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-oil-can"></i> <strong>Impacto Técnico:</strong> Crucial para superficies en contacto lubricado, sellos hidráulicos y resistencia a la fatiga.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border-radius: 12px; padding: 30px; border: 1px solid #cbd5e1;">
+                    <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                        <path d="M 100 150 L 150 50 L 200 150" fill="none" stroke="var(--primary)" stroke-width="4" />
+                        <line x1="150" y1="50" x2="250" y2="50" stroke="var(--primary)" stroke-width="4" />
+                        <text x="160" y="40" fill="var(--accent)" font-family="monospace" font-size="20" font-weight="bold">Ra 3.2</text>
+                        <text x="210" y="90" fill="var(--text-light)" font-family="monospace" font-size="14">Proceso: Fresado</text>
+                        <path d="M 50 150 L 350 150" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 4" />
+                        <path d="M 50 160 Q 75 140 100 160 T 150 160 T 200 160 T 250 160 T 300 160 T 350 160" fill="none" stroke="var(--primary)" stroke-width="1" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f1f5f9; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Criterio de Diseño:</strong> Una superficie muy rugosa causa desgaste prematuro; una superficie muy pulida encarece el producto. El equilibrio es la clave.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide32">
+        <h2 class="slide-title">Geometría de Engranajes Rectos</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="125" r="90" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 5" /> <circle cx="200" cy="125" r="75" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 2" /> <circle cx="200" cy="125" r="60" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 5" /> <path d="M 185 55 Q 200 35 215 55 L 210 185 Q 200 205 190 185 Z" fill="rgba(15, 23, 42, 0.05)" stroke="var(--primary)" stroke-width="3" />
+                        
+                        <text x="285" y="120" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">Ø Primitivo</text>
+                        <text x="175" y="25" fill="var(--primary)" font-family="monospace" font-size="14">Diente (Adendum)</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-cog"></i> <strong>Círculo Primitivo:</strong> El diámetro teórico donde ocurre el contacto y se calcula la relación de transmisión.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-ruler"></i> <strong>Módulo ($m$):</strong> Relación entre el diámetro primitivo y el número de dientes. ($m = d/z$). Es la base de la normalización.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-exchange-alt"></i> <strong>Interferencias:</strong> El bosquejo debe asegurar que el "pie" de un diente no choque con la "cabeza" del otro.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Regla de Bosquejo:</strong> En planos de conjunto, los engranajes se representan de forma simplificada dibujando solo el círculo primitivo con línea de eje (trazo y punto).
+        </div>
+    </section>
+<section class="slide content-slide" id="slide33">
+        <h2 class="slide-title">Rodamientos y Cojinetes</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-compact-disc"></i> <strong>Función:</strong> Reducir la fricción entre un eje rotativo y su soporte. Transfieren cargas radiales y axiales.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-expand"></i> <strong>Representación en Corte:</strong> Se dibujan como un rectángulo con una "X" interna (simplificado) o con el detalle de las pistas y bolas (técnico).</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-tools"></i> <strong>Montaje:</strong> Requieren tolerancias muy estrictas (ajustes de interferencia) para evitar que la pista interna gire sobre el eje.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border-radius: 12px; padding: 25px; border: 1px solid #cbd5e1;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <rect x="150" y="30" width="100" height="40" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <rect x="150" y="150" width="100" height="40" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <circle cx="200" cy="50" r="12" fill="none" stroke="var(--accent)" stroke-width="2" />
+                        <circle cx="200" cy="170" r="12" fill="none" stroke="var(--accent)" stroke-width="2" />
+                        <rect x="50" y="70" width="300" height="80" fill="rgba(15, 23, 42, 0.05)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="15 3 3 3" />
+                        <text x="260" y="55" fill="var(--primary)" font-family="monospace" font-size="12">Pista Exterior</text>
+                        <text x="260" y="175" fill="var(--primary)" font-family="monospace" font-size="12">Pista Interior</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Consejo de Campo:</strong> Al bosquejar, basta con indicar el código del rodamiento (ej: SKF 6204) para que el personal de compras identifique todas las dimensiones estándar.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide34">
+        <h2 class="slide-title">Simbología de Soldadura (AWS)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <line x1="50" y1="150" x2="300" y2="150" stroke="var(--primary)" stroke-width="3" />
+                        <line x1="300" y1="150" x2="350" y2="80" stroke="var(--primary)" stroke-width="3" />
+                        <path d="M 350 80 L 340 95 M 350 80 L 335 85" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <path d="M 150 150 L 150 120 L 180 150 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+                        <text x="100" y="140" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">6</text>
+                        <text x="310" y="170" fill="var(--primary)" font-family="monospace" font-size="12">Línea de Referencia</text>
+                        <text x="60" y="170" fill="var(--accent)" font-family="monospace" font-size="12">Tamaño de Soldadura</text>
+                        <rect x="330" y="30" width="40" height="10" fill="#cbd5e1" />
+                        <rect x="345" y="10" width="10" height="20" fill="#cbd5e1" />
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-arrow-right"></i> <strong>Flecha:</strong> Indica el lugar exacto donde se aplicará la unión.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-grip-lines"></i> <strong>Línea de Referencia:</strong> Es la "columna vertebral" del símbolo. La información arriba o abajo indica el lado de la junta.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-square"></i> <strong>Símbolos de Forma:</strong> Triángulos (Filete), Rectángulos (Tapón) o formas en V (Ranura).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #fef2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Responsabilidad Técnica:</strong> Un símbolo de soldadura mal colocado puede causar el colapso de una estructura. Debe seguir estrictamente las normas ANSI/AWS A2.4.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide35">
+        <h2 class="slide-title">Bosquejo Isométrico de Tuberías</h2>
+        <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+            <div class="svg-container" style="background: #f1f5f9; border-radius: 12px; padding: 20px; border: 1px solid #cbd5e1;">
+                <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                    <path d="M 50 200 L 150 150 L 150 50 L 300 50" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 200 40 L 240 60 L 200 60 L 240 40 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+                    <line x1="140" y1="155" x2="160" y2="145" stroke="var(--primary)" stroke-width="8" />
+                    <circle cx="350" cy="50" r="20" fill="none" stroke="#64748b" stroke-width="1" />
+                    <text x="345" y="40" fill="#64748b" font-family="monospace" font-size="12">N</text>
+                    <path d="M 350 45 L 350 65 L 345 60 M 350 65 L 355 60" fill="none" stroke="#64748b" stroke-width="1" />
+                    <text x="70" y="190" fill="var(--primary)" font-family="monospace" font-size="12">Codo 45°</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-compass"></i> <strong>Orientación:</strong> Todo isométrico de planta debe incluir la flecha del Norte de Proyecto para ubicación espacial.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-draw-polygon"></i> <strong>Simbología Unifilar:</strong> Las tuberías se representan con una sola línea gruesa; los accesorios (válvulas, tés, bridas) tienen símbolos estandarizados.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-ruler-horizontal"></i> <strong>Cotas de Red:</strong> Se miden de centro de accesorio a centro de accesorio (Center-to-Center).</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 12px; border-left: 5px solid var(--primary);">
+            <strong>Uso Profesional:</strong> Los isométricos de tubería no se dibujan a escala, pero deben ser proporcionales para facilitar la lectura del montajista en campo.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide36">
+        <h2 class="slide-title">Resortes y Elementos Elásticos</h2>
+        <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-redo"></i> <strong>Resortes de Compresión:</strong> Se representan de forma simplificada mediante una línea en zig-zag o rectángulos cruzados.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-arrows-alt-v"></i> <strong>Datos Críticos:</strong> El bosquejo debe indicar la Longitud Libre ($L_0$), Diámetro de Alambre ($d$) y el Paso ($p$).</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-infinity"></i> <strong>Tipos de Extremos:</strong> Indicar si son extremos rectificados, escuadrados o cerrados para el asiento correcto.</li>
+            </ul>
+            <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                    <path d="M 100 50 L 300 50 L 100 70 L 300 90 L 100 110 L 300 130 L 100 150 L 300 150" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <line x1="80" y1="50" x2="80" y2="150" stroke="var(--accent)" stroke-width="1" />
+                    <path d="M 75 50 L 85 50 M 75 150 L 85 150" stroke="var(--accent)" stroke-width="1" />
+                    <text x="30" y="105" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">L0</text>
+                    <circle cx="310" cy="50" r="5" fill="var(--primary)" />
+                    <text x="325" y="55" fill="var(--primary)" font-family="monospace" font-size="12">d = Alambre</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Norma ISO 2162:</strong> Permite la representación simplificada de resortes para evitar la complejidad de dibujar la hélice real en bosquejos rápidos.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide37">
+        <h2 class="slide-title">Circuitos Hidráulicos y Neumáticos</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border-radius: 12px; padding: 25px; border: 1px solid #cbd5e1; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
+                    <svg viewBox="0 0 500 250" style="width: 100%; height: auto;">
+                        <rect x="300" y="40" width="120" height="40" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <rect x="300" y="50" width="40" height="20" fill="var(--primary)" />
+                        <line x1="340" y1="60" x2="460" y2="60" stroke="var(--primary)" stroke-width="5" />
+                        <rect x="310" y="130" width="100" height="60" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <line x1="360" y1="130" x2="360" y2="190" stroke="var(--primary)" stroke-width="2" />
+                        <path d="M 320 140 L 350 180 M 350 140 L 320 180" stroke="var(--accent)" stroke-width="2" />
+                        <path d="M 310 80 L 310 130 M 410 80 L 410 130" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <circle cx="360" cy="220" r="20" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <polygon points="360,200 350,215 370,215" fill="var(--primary)" />
+                        <text x="50" y="100" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">ISO 1219-1: SIMBOLOGÍA</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-project-diagram"></i> <strong>Representación Lógica:</strong> Los componentes se dibujan en su "posición de reposo" o neutra por defecto.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-microchip"></i> <strong>Actuadores y Válvulas:</strong> Símbolos cuadrados para válvulas y rectángulos para cilindros. Las flechas internas indican la dirección del flujo.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-tint"></i> <strong>Líneas de Energía:</strong> Línea continua para potencia, línea de trazos para pilotaje y trazo corto para drenaje.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Consejo de Diseño:</strong> En un bosquejo de circuito, no importa la ubicación física real de las piezas, sino la secuencia lógica de conexión entre ellas.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide38">
+        <h2 class="slide-title">Estructuras Metálicas y Perfiles</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-vector-square"></i> <strong>Perfiles Estándar:</strong> IPE, HEA, UPN, ángulos (L) y tubos. Se identifican por su forma y dimensiones (ej: IPE 200).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-link"></i> <strong>Nodos de Conexión:</strong> El bosquejo debe detallar si la unión es soldada o apernada mediante placas de cartela (Gusset plates).</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-ruler-combined"></i> <strong>Línea de Eje Centroidal:</strong> En estructuras, las cotas se refieren siempre a los ejes de gravedad de los perfiles para el cálculo de cargas.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <path d="M 50 50 L 150 50 L 150 70 L 110 70 L 110 150 L 150 150 L 150 170 L 50 170 L 50 150 L 90 150 L 90 70 L 50 70 Z" fill="rgba(15, 23, 42, 0.1)" stroke="var(--primary)" stroke-width="2" />
+                        <text x="60" y="200" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">Perfil "I" (Viga)</text>
+                        <path d="M 250 50 L 270 50 L 270 150 L 350 150 L 350 170 L 250 170 Z" fill="rgba(249, 115, 22, 0.1)" stroke="var(--accent)" stroke-width="2" />
+                        <text x="250" y="200" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">Perfil "L" (Ángulo)</text>
+                        <line x1="260" y1="40" x2="260" y2="180" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5" />
+                        <text x="275" y="100" fill="#94a3b8" font-size="12">Eje Neutro</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Especificación:</strong> Al bosquejar estructuras, indique el material (ej: Acero A36) y el tipo de tratamiento superficial (Galvanizado o Pintado).
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide45">
+        <h2 class="slide-title">Ejes y Elementos de Fijación (Chavetas)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-key"></i> <strong>Función:</strong> Evitar la rotación relativa entre un eje y un elemento montado (polea, engranaje).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-cut"></i> <strong>Chavetero (Keyway):</strong> Es el ranurado mecanizado en el eje y en la maza. El bosquejo debe especificar profundidad y ancho.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-drafting-compass"></i> <strong>Representación:</strong> Se utilizan cortes parciales o vistas de detalle para mostrar el ajuste entre la chaveta y el eje.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="100" r="70" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <rect x="185" y="30" width="30" height="20" fill="white" stroke="var(--primary)" stroke-width="3" />
+                        <rect x="188" y="33" width="24" height="14" fill="var(--accent)" opacity="0.8" />
+                        <line x1="200" y1="10" x2="200" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="10 5" />
+                        <line x1="110" y1="100" x2="290" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="10 5" />
+                        <text x="225" y="45" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">Chaveta</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 12px; border-left: 5px solid var(--primary);">
+            <strong>Norma DIN 6885:</strong> Es el estándar más usado para dimensiones de chavetas paralelas. Un error en el bosquejo del chavetero debilita el eje por concentración de esfuerzos.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide46">
+        <h2 class="slide-title">Cojinetes de Fricción (Bujes)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <path d="M 100 50 L 300 50 L 300 200 L 100 200 Z" fill="rgba(255, 102, 0, 0.05)" stroke="var(--accent)" stroke-width="2" />
+                        <circle cx="200" cy="125" r="50" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <path d="M 200 75 L 200 40" stroke="var(--primary)" stroke-width="2" />
+                        <circle cx="200" cy="35" r="5" fill="var(--primary)" />
+                        <text x="215" y="35" fill="var(--primary)" font-size="12">Entrada de aceite</text>
+                        <line x1="100" y1="60" x2="130" y2="50" stroke="var(--accent)" stroke-width="1" />
+                        <line x1="270" y1="200" x2="300" y2="190" stroke="var(--accent)" stroke-width="1" />
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-oil-can"></i> <strong>Lubricación Hidrodinámica:</strong> El eje "flota" sobre una película de aceite.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-layer-group"></i> <strong>Materiales:</strong> Comúnmente Bronce, Babit o Polímeros técnicos para absorber el desgaste.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-microchip"></i> <strong>Tolerancias de Ajuste:</strong> Se suelen usar ajustes H7/g6 para asegurar el espacio de la película de aceite.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fef2f2; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Ventaja Técnica:</strong> A diferencia de los rodamientos, los cojinetes de fricción son más silenciosos y ocupan menos espacio radial en el diseño.
+        </div>
+    </section>
+
+
+<section class="slide content-slide" id="slide47">
+        <h2 class="slide-title">Acoplamientos (Couplings)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                        <rect x="20" y="85" width="120" height="30" fill="#cbd5e1" stroke="var(--primary)" stroke-width="2" />
+                        <rect x="140" y="60" width="20" height="80" fill="var(--primary)" />
+                        <rect x="165" y="70" width="30" height="60" fill="var(--accent)" rx="5" />
+                        <rect x="200" y="60" width="20" height="80" fill="var(--primary)" />
+                        <rect x="220" y="85" width="120" height="30" fill="#cbd5e1" stroke="var(--primary)" stroke-width="2" />
+                        <line x1="20" y1="100" x2="340" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5" />
+                        <text x="145" y="170" fill="var(--primary)" font-family="monospace" font-size="12" font-weight="bold">Acople Flexible</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-link"></i> <strong>Función:</strong> Conectar dos ejes para transmitir potencia, absorbiendo desalineaciones y vibraciones.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-random"></i> <strong>Tipos:</strong> Rígidos (alineación perfecta) y Flexibles (permiten desalineación axial, radial o angular).</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-shield-alt"></i> <strong>Fusible Mecánico:</strong> Algunos acoples están diseñados para romperse ante una sobrecarga y proteger el motor.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 12px; border-left: 5px solid var(--primary);">
+            <strong>Dato de Campo:</strong> Al bosquejar un acople, es vital indicar la "distancia entre puntas de eje" (DBSE) para seleccionar el tamaño correcto del elemento elástico.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide48">
+        <h2 class="slide-title">Simbología Eléctrica para Mecánicos</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-bolt"></i> <strong>Motores:</strong> Representados por un círculo con una "M" y el tipo de fase ($3\sim$).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-toggle-on"></i> <strong>Protecciones:</strong> Disyuntores, fusibles y relés térmicos para la seguridad del sistema.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-file-code"></i> <strong>Normativa:</strong> Uso de normas IEC (Europea) o ANSI (Americana) en los diagramas de control.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                        <circle cx="100" cy="100" r="30" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <text x="92" y="108" fill="var(--primary)" font-family="sans-serif" font-size="24" font-weight="bold">M</text>
+                        <text x="90" y="145" fill="var(--primary)" font-size="12">3 ~</text>
+                        
+                        <line x1="250" y1="60" x2="250" y2="85" stroke="var(--accent)" stroke-width="3" />
+                        <line x1="250" y1="85" x2="280" y2="105" stroke="var(--accent)" stroke-width="3" />
+                        <circle cx="250" cy="85" r="4" fill="var(--accent)" />
+                        <line x1="250" y1="125" x2="250" y2="150" stroke="var(--accent)" stroke-width="3" />
+                        <text x="290" y="100" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">Q1</text>
+                        <text x="240" y="180" fill="var(--primary)" font-size="14">Protección</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Integración:</strong> Un buen bosquejo de ingeniería mecánica debe prever dónde se ubicarán los sensores y el motor para asegurar que el diseño sea funcional.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide49">
+        <h2 class="slide-title">Instrumentación y Sensores</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="80" r="45" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <line x1="155" y1="80" x2="245" y2="80" stroke="var(--primary)" stroke-width="2" />
+                        <text x="185" y="70" fill="var(--primary)" font-family="monospace" font-size="22" font-weight="bold">PT</text>
+                        <text x="180" y="105" fill="var(--primary)" font-family="monospace" font-size="18">101</text>
+                        <line x1="200" y1="125" x2="200" y2="180" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 3" />
+                        <rect x="150" y="180" width="100" height="30" fill="var(--accent)" opacity="0.2" stroke="var(--accent)" stroke-width="1" />
+                        <text x="260" y="85" fill="var(--primary)" font-size="12">Globo de Instrumento</text>
+                        <text x="210" y="160" fill="var(--accent)" font-size="11">Señal Eléctrica (4-20mA)</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-microchip"></i> <strong>Variables Críticas:</strong> Medición de Presión (P), Temperatura (T), Nivel (L) y Flujo (F).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-circle"></i> <strong>Simbología ISA:</strong> El "globo" indica si el instrumento está en campo, en panel principal o es una función de software.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-rss"></i> <strong>Transmisores:</strong> Convierten la señal física en una señal estándar (eléctrica o digital) para el controlador (PLC).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Norma ISA-5.1:</strong> Establece un sistema uniforme de designación para los instrumentos. PT-101 significa: "Transmisor de Presión, Lazo de control 101".
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide50">
+        <h2 class="slide-title">Diagramas de Flujo y P&ID</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-project-diagram"></i> <strong>PFD (Process Flow Diagram):</strong> Muestra el flujo principal de materiales y los equipos mayores de la planta.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-sitemap"></i> <strong>P&ID:</strong> Diagrama de Tubería e Instrumentación. Es el documento maestro que integra mecánica, procesos y control.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-cogs"></i> <strong>Lógica de Proceso:</strong> Permite entender cómo interactúan bombas, tanques y válvulas antes de construir la planta.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 500 250" style="width: 100%; height: auto;">
+                        <rect x="50" y="50" width="100" height="150" rx="20" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <line x1="150" y1="150" x2="250" y2="150" stroke="var(--primary)" stroke-width="2" />
+                        <path d="M 250 130 L 250 170 L 300 150 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+                        <path d="M 350 150 L 300 130 L 300 170 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" />
+                        <line x1="350" y1="150" x2="450" y2="150" stroke="var(--primary)" stroke-width="2" />
+                        <text x="65" y="40" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">Tanque T-01</text>
+                        <text x="290" y="120" fill="var(--accent)" font-family="monospace" font-size="14" font-weight="bold">Válvula de Control</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Dato Crítico:</strong> El P&ID es la base para el análisis de riesgos (HAZOP) en la industria. Un error aquí puede comprometer la seguridad de toda la operación.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide51">
+        <h2 class="slide-title">Metodología ABP en Ingeniería</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-lightbulb"></i> <strong>El Desafío:</strong> El aprendizaje parte de un problema real de ingeniería (ej: optimizar un mecanismo local).</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-users"></i> <strong>Colaboración:</strong> Los estudiantes trabajan en equipos, dividiendo roles entre proyectistas y dibujantes.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-route"></i> <strong>El Camino:</strong> Investigación → Bosquejo Inicial → Crítica Técnica → Prototipo Final.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <path d="M 50 110 L 120 110 L 150 60 L 250 160 L 280 110 L 350 110" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 5" />
+                        <circle cx="50" cy="110" r="10" fill="var(--primary)" />
+                        <circle cx="350" cy="110" r="10" fill="var(--accent)" />
+                        <text x="30" y="140" fill="var(--primary)" font-weight="bold">Problema</text>
+                        <text x="310" y="140" fill="var(--accent)" font-weight="bold">Solución</text>
+                        <text x="130" y="40" fill="#64748b" font-size="12">Iteraciones de Diseño</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 12px; border-left: 5px solid #22c55e;">
+            <strong>Rol del Estudiante:</strong> Deja de ser un receptor para convertirse en el **autor** de la solución técnica, usando el bosquejo como su lenguaje principal.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide52">
+        <h2 class="slide-title">ABP Fase 1: Empatía y Definición</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <rect x="50" y="40" width="300" height="150" rx="10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 5" />
+                        <text x="110" y="120" fill="var(--primary)" font-size="16" font-family="monospace">¿Cómo podríamos...?</text>
+                        <path d="M 320 20 L 380 80" stroke="var(--accent)" stroke-width="8" opacity="0.3" />
+                        <circle cx="200" cy="125" r="80" fill="rgba(0,51,102,0.05)" stroke="var(--primary)" stroke-width="1" />
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-search-plus"></i> <strong>Observación de Campo:</strong> Identificar fallas en equipos existentes en el taller o laboratorio.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-clipboard-list"></i> <strong>Restricciones:</strong> Listar materiales disponibles, presupuesto y tiempo de ejecución.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-pencil-alt"></i> <strong>Bocetos de Ideación:</strong> Garabatos rápidos que capturan la "chispa" de la idea sin preocuparse por la norma aún.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Consejo Docente:</strong> En esta fase, valore la **creatividad** sobre la técnica. Anime a los estudiantes a dibujar "soluciones locas" que luego serán refinadas.
+        </div>
+    </section>
+
+<section class="slide content-slide">
+        <h2>ABP Fase 2: Refinamiento y Normalización</h2>
+        <div class="grid-content" style="grid-template-columns: 1fr 1fr;">
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-layer-group"></i> <strong>Jerarquía de Líneas:</strong> Aplicación del "alfabeto de líneas" para diferenciar contornos de ejes y guías.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-ruler-combined"></i> <strong>Dimensionamiento Crítico:</strong> Definición de las cotas funcionales necesarias para la fabricación del prototipo.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-check-double"></i> <strong>Ajuste de Proporción:</strong> Uso del método de encajonado para asegurar que las piezas del proyecto ensamblen entre sí.</li>
+            </ul>
+            <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 15px; padding: 25px;">
+                <svg viewBox="0 0 400 200" style="width: 100%; height: auto;">
+                    <path d="M 50 150 Q 80 130 110 150 T 170 150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2" />
+                    <line x1="190" y1="100" x2="230" y2="100" stroke="var(--accent)" stroke-width="4" />
+                    <polygon points="230,95 245,100 230,105" fill="var(--accent)" />
+                    <rect x="260" y="70" width="100" height="60" fill="none" stroke="var(--primary)" stroke-width="3" />
+                    <line x1="260" y1="100" x2="360" y2="100" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 5" />
+                    <text x="285" y="150" fill="var(--primary)" font-family="monospace" font-size="12" font-weight="bold">ISO 128</text>
+                </svg>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 15px; border-left: 5px solid var(--primary);">
+            <strong>Objetivo Técnico:</strong> El estudiante debe pasar del "dibujo creativo" al "documento de ingeniería", donde cada trazo cumple una función de comunicación normalizada.
+        </div>
+    </section>
+
+    <section class="slide content-slide">
+        <h2>ABP Fase 3: Validación por Pares</h2>
+        <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr;">
+            <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                    <rect x="50" y="30" width="220" height="150" fill="#fcfcfc" stroke="#ddd" />
+                    <circle cx="280" cy="80" r="50" fill="none" stroke="var(--accent)" stroke-width="4" opacity="0.6" />
+                    <line x1="315" y1="115" x2="360" y2="160" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" />
+                    <path d="M 80 60 L 120 60 M 80 90 L 200 90 M 80 120 L 150 120" stroke="#94a3b8" stroke-width="2" />
+                    <text x="70" y="210" fill="var(--accent)" font-family="Arial" font-size="14" font-weight="bold">AUDITORÍA DE DISEÑO</text>
+                </svg>
+            </div>
+            <ul class="animate-list">
+                <li style="animation-delay: 0.2s;"><i class="fas fa-users-cog"></i> <strong>Co-evaluación:</strong> Los equipos intercambian bosquejos para detectar "errores de ceguera" del autor.</li>
+                <li style="animation-delay: 0.4s;"><i class="fas fa-clipboard-check"></i> <strong>Rúbrica de Calidad:</strong> Listas de verificación para evaluar legibilidad, normas y factibilidad.</li>
+                <li style="animation-delay: 0.6s;"><i class="fas fa-comments"></i> <strong>Feedback:</strong> El revisor sugiere mejoras técnicas, simulando una oficina de proyectos real.</li>
+            </ul>
+        </div>
+        <div class="counter-footer" style="margin-top: 20px; font-size: 0.95rem; color: #444; background: #fff7ed; padding: 15px; border-left: 5px solid var(--accent);">
+            <strong>Competencia Transversal:</strong> Esta fase desarrolla la humildad intelectual y la capacidad de crítica profesional, fundamentales en el ejercicio de la ingeniería.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide55">
+        <h2 class="slide-title">ABP Fase 4: Prototipado Rápido (Low-Fidelity)</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.2fr 0.8fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-box-open"></i> <strong>Del Papel a la Tridimensionalidad:</strong> Uso del bosquejo como plantilla para construir modelos en cartón, madera o impresión 3D.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-vial"></i> <strong>Verificación de Escala:</strong> El prototipo físico permite confirmar si las dimensiones bosquejadas son ergonómicas y funcionales.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-layer-group"></i> <strong>Detección de Colisiones:</strong> Visualización de interferencias entre piezas móviles que no eran evidentes en el plano 2D.</li>
+                </ul>
+                <div class="svg-container" style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <path d="M 150 50 L 250 50 L 280 150 L 120 150 Z" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <path d="M 120 150 L 120 180 L 280 180 L 280 150" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <rect x="180" y="150" width="40" height="30" fill="rgba(255, 102, 0, 0.2)" stroke="var(--accent)" stroke-width="1" />
+                        <text x="140" y="210" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">MAQUETA TÉCNICA</text>
+                        <path d="M 50 20 L 50 230" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 2" />
+                        <text x="60" y="30" fill="#94a3b8" font-size="10">Escala 1:1</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 12px; border-left: 5px solid #22c55e;">
+            <strong>Ahorro de Costos:</strong> Un prototipo de bajo costo (maqueta) basado en un buen bosquejo evita errores costosos en el mecanizado final con materiales definitivos.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide56">
+        <h2 class="slide-title">ABP Fase 5: Pruebas y Ajustes de Campo</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 0.9fr 1.1fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="125" r="80" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                        <path d="M 200 45 A 80 80 0 1 1 120 125" fill="none" stroke="var(--accent)" stroke-width="4" marker-end="url(#arrow)" />
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+                            </marker>
+                        </defs>
+                        <i class="fas fa-redo-alt" style="font-size: 40px; color: var(--accent); position: absolute; top: 40%; left: 45%;"></i>
+                        <text x="140" y="240" fill="var(--primary)" font-family="monospace" font-size="16" font-weight="bold">CICLO DE MEJORA</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-vial"></i> <strong>Pruebas de Esfuerzo:</strong> Someter el prototipo a condiciones reales para ver dónde falla la geometría bosquejada.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-edit"></i> <strong>Rediseño In Situ:</strong> El ingeniero debe anotar los cambios directamente sobre el bosquejo original usando un color diferente (rojo/naranja).</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-sync-alt"></i> <strong>Iteración:</strong> El bosquejo "As-Built" refleja la pieza final después de todas las correcciones necesarias en el taller.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fff1f2; padding: 15px; border-left: 5px solid #ef4444;">
+            <strong>Lección de Ingeniería:</strong> Ningún diseño es perfecto a la primera. El éxito radica en la capacidad de ajustar el bosquejo basándose en la evidencia de las pruebas.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide57">
+        <h2 class="slide-title">ABP Fase 6: Digitalización del Bosquejo</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-mobile-alt"></i> <strong>Escaneo Inteligente:</strong> Uso de apps para convertir el bosquejo en papel a un formato vectorial o PDF limpio.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-project-diagram"></i> <strong>Modelado 3D:</strong> El bosquejo sirve como "calco" o referencia directa para el levantamiento en software CAD (SolidWorks, Inventor).</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-cloud-upload-alt"></i> <strong>Repositorios:</strong> Almacenamiento de las versiones del diseño para mantener la trazabilidad del proyecto.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 15px; padding: 25px;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <rect x="150" y="40" width="100" height="140" rx="10" fill="none" stroke="var(--primary)" stroke-width="3" />
+                        <circle cx="200" cy="165" r="5" fill="var(--primary)" />
+                        <path d="M 170 120 L 230 120 L 215 80 L 185 80 Z" fill="rgba(0,51,102,0.1)" stroke="var(--accent)" stroke-width="2" />
+                        <path d="M 120 110 L 140 110" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                        <path d="M 260 110 L 280 110" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                        <text x="145" y="210" fill="var(--primary)" font-family="monospace" font-size="14" font-weight="bold">TRANSICIÓN AL CAD</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0f9ff; padding: 12px; border-left: 5px solid var(--primary);">
+            <strong>Eficiencia:</strong> No se trata de reemplazar el papel, sino de usar el bosquejo como la base más rápida para generar el modelo 3D final sin errores de concepto.
+        </div>
+    </section>
+
+    <section class="slide content-slide" id="slide58">
+        <h2 class="slide-title">ABP Fase 7: Sustentación del Proyecto</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1.1fr 0.9fr; gap: 40px;">
+                <div class="svg-container" style="background: #ffffff; border: 1px solid #eee; border-radius: 12px; padding: 20px;">
+                    <svg viewBox="0 0 400 250" style="width: 100%; height: auto;">
+                        <rect x="100" y="40" width="200" height="120" fill="#334155" />
+                        <rect x="110" y="50" width="180" height="100" fill="white" />
+                        <text x="135" y="105" fill="var(--primary)" font-size="12" font-weight="bold">RESULTADO FINAL</text>
+                        <circle cx="80" cy="200" r="15" fill="var(--accent)" />
+                        <circle cx="320" cy="200" r="15" fill="#94a3b8" />
+                        <text x="140" y="230" fill="var(--primary)" font-family="monospace" font-size="16" font-weight="bold">COMUNICACIÓN TÉCNICA</text>
+                    </svg>
+                </div>
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-file-invoice"></i> <strong>Dossier Técnico:</strong> Compilación de todos los bosquejos, desde la idea inicial hasta el "As-Built".</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-microphone-alt"></i> <strong>Defensa del Diseño:</strong> Justificación de las decisiones tomadas basándose en las normas y los resultados de las pruebas.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-award"></i> <strong>Evaluación de Impacto:</strong> ¿Resolvió el proyecto el problema inicial planteado en la Fase 1?</li>
+                </ul>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #fdf2f8; padding: 15px; border-left: 5px solid #db2777;">
+            <strong>Habilidad Profesional:</strong> Saber explicar un dibujo técnico es tan importante como saber hacerlo. La sustentación cierra el ciclo de aprendizaje del estudiante.
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide59">
+        <h2 class="slide-title">Conclusiones y Mejores Prácticas</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-check-double"></i> <strong>Legibilidad sobre Estética:</strong> Un bosquejo no es una obra de arte, es una instrucción técnica clara.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-ruler-combined"></i> <strong>Normatividad:</strong> El respeto a las normas (ISO, ANSI, AWS) es lo que nos permite hablar el mismo lenguaje global.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-sync"></i> <strong>Práctica Continua:</strong> La habilidad del trazo se desarrolla con la repetición; el lápiz debe ser su herramienta diaria.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="110" r="80" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <path d="M 160 110 L 190 140 L 250 80" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                        <text x="120" y="210" fill="var(--primary)" font-family="monospace" font-size="16" font-weight="bold">INGENIERÍA DE CALIDAD</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 12px; border-left: 5px solid #22c55e;">
+            <strong>Resumen del Curso:</strong> El bosquejo es el puente entre la imaginación del ingeniero y la realidad de la manufactura. Domine el lápiz para dominar el diseño.
+        </div>
+    </section>
+
+    <section class="slide title-slide" id="slide60" style="border-top-color: var(--primary);">
+        <div class="svg-container">
+            <i class="fas fa-graduation-cap svg-icon" style="color: var(--accent); font-size: 6rem; margin-bottom: 20px;"></i>
+        </div>
+        <h1 style="font-size: 2.5rem;">¡Gracias por su Atención!</h1>
+        <div style="margin-top: 30px; text-align: center; color: #444;">
+            <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Bibliografía Recomendada:</strong></p>
+            <ul style="display: inline-block; text-align: left; font-size: 1rem; line-height: 1.6;">
+                <li><i class="fas fa-book"></i> Dibujo en Ingeniería - French & Vierck</li>
+                <li><i class="fas fa-book"></i> Dibujo y Diseño en Ingeniería - Jensen</li>
+                <li><i class="fas fa-link"></i> Normas ISO/TC 10 (Documentación Técnica)</li>
+            </ul>
+            <div style="margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+                <p style="color: var(--primary); font-weight: bold;">Ing. Herrera</p>
+                <p style="font-size: 0.9rem;">Facultad de Ingeniería Mecánica Eléctrica</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope"></i> contacto@fime.edu</p>
+            </div>
+        </div>
+    </section>
+
+<section class="slide content-slide" id="slide59">
+        <h2 class="slide-title">Conclusiones y Mejores Prácticas</h2>
+        <div class="content-area">
+            <div class="grid-content" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <ul class="animate-list">
+                    <li style="animation-delay: 0.2s;"><i class="fas fa-check-double"></i> <strong>Legibilidad sobre Estética:</strong> Un bosquejo no es una obra de arte, es una instrucción técnica clara.</li>
+                    <li style="animation-delay: 0.4s;"><i class="fas fa-ruler-combined"></i> <strong>Normatividad:</strong> El respeto a las normas (ISO, ANSI, AWS) es lo que nos permite hablar el mismo lenguaje global.</li>
+                    <li style="animation-delay: 0.6s;"><i class="fas fa-sync"></i> <strong>Práctica Continua:</strong> La habilidad del trazo se desarrolla con la repetición; el lápiz debe ser su herramienta diaria.</li>
+                </ul>
+                <div class="svg-container" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 25px;">
+                    <svg viewBox="0 0 400 220" style="width: 100%; height: auto;">
+                        <circle cx="200" cy="110" r="80" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        <path d="M 160 110 L 190 140 L 250 80" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                        <text x="120" y="210" fill="var(--primary)" font-family="monospace" font-size="16" font-weight="bold">INGENIERÍA DE CALIDAD</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="counter-footer" style="margin-top: 15px; font-size: 0.95rem; color: #444; background: #f0fdf4; padding: 12px; border-left: 5px solid #22c55e;">
+            <strong>Resumen del Curso:</strong> El bosquejo es el puente entre la imaginación del ingeniero y la realidad de la manufactura. Domine el lápiz para dominar el diseño.
+        </div>
+    </section>
+
+    <section class="slide title-slide" id="slide60" style="border-top-color: var(--primary);">
+        <div class="svg-container">
+            <i class="fas fa-graduation-cap svg-icon" style="color: var(--accent); font-size: 6rem; margin-bottom: 20px;"></i>
+        </div>
+        <h1 style="font-size: 2.5rem;">¡Gracias por su Atención!</h1>
+        <div style="margin-top: 30px; text-align: center; color: #444;">
+            <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Bibliografía Recomendada:</strong></p>
+            <ul style="display: inline-block; text-align: left; font-size: 1rem; line-height: 1.6;">
+                <li><i class="fas fa-book"></i> Dibujo en Ingeniería - French & Vierck</li>
+                <li><i class="fas fa-book"></i> Dibujo y Diseño en Ingeniería - Jensen</li>
+                <li><i class="fas fa-link"></i> Normas ISO/TC 10 (Documentación Técnica)</li>
+            </ul>
+            <div style="margin-top: 40px; padding: 20px; border-top: 1px solid #ddd;">
+                <p style="color: var(--primary); font-weight: bold;">Ing. Herrera</p>
+                <p style="font-size: 0.9rem;">Facultad de Ingeniería Mecánica Eléctrica</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope"></i> robin.herrera@unas.edu.pe</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="nav-controls">
+        <div class="counter-unified" id="slideCounter">1 / 60</div>
+        <button class="btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i> Anterior</button>
+        <button class="btn" onclick="changeSlide(1)">Siguiente <i class="fas fa-chevron-right"></i></button>
+    </div>
+
+</div> <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slideCounter');
+
+    function showSlide(index) {
+        if (slides.length === 0) return;
+        
+        // Ocultar todos los slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+            slide.style.display = 'none';
+        });
+
+        // Mostrar el slide actual
+        slides[index].classList.add('active');
+        slides[index].style.display = 'flex';
+        
+        // Actualizar contador
+        counter.innerText = `${index + 1} / ${slides.length}`;
+    }
+
+    function changeSlide(step) {
+        currentSlide += step;
+        if (currentSlide >= slides.length) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = slides.length - 1;
+        showSlide(currentSlide);
+    }
+
+    // Control por teclado
+    document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") changeSlide(1);
+        if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+
+    // Asegurar que el primer slide se muestre al cargar
+    window.onload = () => {
+        showSlide(0);
+    };
+</script>
+
+</body>
+</html>
